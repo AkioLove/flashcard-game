@@ -111,12 +111,13 @@ const cards=[
 ['Z','Zubat','ZOO-bat','Z 發 /z/，像 s 的有聲版本，聲帶會振動。','🦇']
 ];
 const KEY='pokemonABCPractice_v1',BATCH_SIZE=5,REQUIRED_STREAK=2;
-const fresh=()=>({mastery:cards.map(()=>({streak:0,known:false,tries:0,misses:0})),round:0});
+function shuffledOrder(){const a=cards.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a}
+const fresh=()=>({mastery:cards.map(()=>({streak:0,known:false,tries:0,misses:0})),order:shuffledOrder(),round:0});
 let state=load(),current=0,flipped=false;
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.mastery)&&s.mastery.length===26)return s}catch(e){}return fresh()}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.mastery)&&s.mastery.length===26){if(!Array.isArray(s.order)||s.order.length!==26||new Set(s.order).size!==26)s.order=shuffledOrder();return s}}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){$('feedback').textContent='瀏覽器未允許儲存，關閉頁面後進度可能無法保留。'}}
 function bounds(){const start=state.round*BATCH_SIZE;return {start,end:Math.min(start+BATCH_SIZE,cards.length)}}
-function roundIndices(){const {start,end}=bounds();return Array.from({length:end-start},(_,i)=>start+i)}
+function roundIndices(){const {start,end}=bounds();return state.order.slice(start,end)}
 function activeIndices(){return roundIndices().filter(i=>!state.mastery[i].known)}
 function completedCount(){return state.mastery.filter(x=>x.known).length}
 function roundComplete(){return activeIndices().length===0}
@@ -127,13 +128,13 @@ function render(){
  $('masteryStat').textContent='本輪熟悉 '+(indices.length-active.length)+' / '+indices.length;
  $('totalStat').textContent='總進度 '+completedCount()+' / 26';
  $('progress').style.width=(completedCount()/26*100)+'%';
- $('batchLabel').textContent='本輪：'+cards[start][0]+' – '+cards[end-1][0];
+ $('batchLabel').textContent='本輪 '+(state.round+1)+'：'+roundIndices().map(i=>cards[i][0]).join('、');
  $('practiceArea').classList.toggle('hidden',roundComplete());
  $('donePanel').style.display=roundComplete()?'block':'none';
  if(roundComplete()){
   const all=completedCount()===26;
   $('doneTitle').textContent=all?'🏆 全部 26 個字母完成！':'🎉 本輪完成！';
-  $('doneText').textContent=all?'太棒了！A 到 Z 都達到熟悉標準。可以重新開始挑戰。':'這一輪的單字都熟悉了，準備好就進入下一輪。';
+  $('doneText').textContent=all?'太棒了！全部 26 個字母都達到熟悉標準。可以重新開始挑戰。':'這一輪的單字都熟悉了，準備好就進入下一輪。';
   $('nextRound').textContent=all?'再練一次全部字母':'開始下一輪 →';
   $('nextRound').dataset.action=all?'restart':'next';
   return;
@@ -161,9 +162,9 @@ $('card').addEventListener('click',flip);$('card').addEventListener('keydown',e=
 $('flip').addEventListener('click',flip);$('know').addEventListener('click',()=>grade(true));$('again').addEventListener('click',()=>grade(false));
 $('batchCards').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=Number(b.dataset.i);if(!state.mastery[i].known){current=i;flipped=false;render()}});
 $('nextRound').addEventListener('click',()=>{if($('nextRound').dataset.action==='restart'){state=fresh()}else{state.round++}selectNext();save();$('feedback').textContent='每個單字連續 2 次選「我會了」就算熟悉。';render()});
-$('reset').addEventListener('click',()=>{if(confirm('確定清除全部熟練度，從 A 重新開始嗎？')){state=fresh();current=0;flipped=false;save();$('feedback').textContent='已重新開始，從 A 開始練習！';render()}});
+$('reset').addEventListener('click',()=>{if(confirm('確定清除全部熟練度，從 A 重新開始嗎？')){state=fresh();current=state.order[0];flipped=false;save();$('feedback').textContent='已重新開始，從 A 開始練習！';render()}});
 if(state.round>=Math.ceil(cards.length/BATCH_SIZE))state=fresh();
-selectNext();render();
+selectNext();save();render();
 </script>
 </body>
 </html>

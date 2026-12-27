@@ -159,7 +159,7 @@ function grade(known){
  if(roundComplete())$('feedback').textContent='太好了！本輪全部完成。';
 }
 $('card').addEventListener('click',flip);$('card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
-$('soundBtn').addEventListener('click',e=>{e.stopPropagation();if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){$('feedback').textContent='這個瀏覽器不支援語音播放，請改用 Safari 或 Chrome。';return;}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(sampleWord);utterance.lang='en-US';utterance.rate=0.78;utterance.pitch=1;window.speechSynthesis.speak(utterance);});
+$('soundBtn').addEventListener('click',e=>{e.stopPropagation();if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){$('feedback').textContent='這個瀏覽器不支援語音播放，請改用 Safari 或 Chrome。';return;}window.speechSynthesis.cancel();const sampleWord=cards[current][6];const utterance=new SpeechSynthesisUtterance(sampleWord);utterance.lang='en-US';utterance.rate=0.78;utterance.pitch=1;window.speechSynthesis.speak(utterance);});
 $('flip').addEventListener('click',flip);$('know').addEventListener('click',()=>grade(true));$('again').addEventListener('click',()=>grade(false));
 $('batchCards').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=Number(b.dataset.i);if(!state.mastery[i].known){current=i;flipped=false;render()}});
 $('nextRound').addEventListener('click',()=>{if($('nextRound').dataset.action==='restart'){state=fresh()}else{state.round++}selectNext();save();$('feedback').textContent='每個單字連續 2 次選「我會了」就算熟悉。';render()});

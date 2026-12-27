@@ -1,4 +1,4 @@
-name: Deploy Kana Beat to GitHub Pages
+name: Deploy Flashcard Apps to GitHub Pages
 
 on:
   push:
@@ -22,8 +22,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Prepare static site
         run: |
-          mkdir -p dist
+          mkdir -p dist/pokemon-abc
           cp index.html app.js styles.css dist/
+          cp pokemon-abc/index.html dist/pokemon-abc/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

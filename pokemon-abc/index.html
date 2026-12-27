@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff4d7">
+<title>Pokémon ABC Flash Cards</title>
+<style>
+:root{--ink:#20243a;--muted:#69708a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Arial Rounded MT Bold",sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 15%,#fff4c7 0 8%,transparent 8.5%),radial-gradient(circle at 88% 20%,#d9f2ff 0 10%,transparent 10.5%),linear-gradient(135deg,#fff9e9,#eef7ff);display:flex;justify-content:center;padding:24px}
+main{width:min(760px,100%);text-align:center}
+h1{font-size:clamp(27px,5vw,42px);margin:5px 0 6px}.sub{color:var(--muted);margin:0 0 20px}
+.progress-wrap{height:9px;background:#e4e8f1;border-radius:20px;overflow:hidden;margin:0 auto 18px;max-width:520px}
+#progress{height:100%;width:3.85%;background:linear-gradient(90deg,#ffbf45,#ff8da5);transition:width .25s}
+.card{width:min(520px,100%);height:370px;margin:0 auto 18px;perspective:1000px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.25,1)}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border:4px solid white;border-radius:30px;box-shadow:0 15px 35px #31456a20;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px}
+.front{background:linear-gradient(145deg,#ffe58a,#ffc9a8)}.back{background:linear-gradient(145deg,#c9efff,#d9f7e7);transform:rotateY(180deg)}
+.letter{font-size:clamp(110px,25vw,170px);font-weight:1000;line-height:.95;color:white;text-shadow:4px 5px 0 #d78b54,7px 9px 0 #20243a18}
+.hint{font-size:19px;font-weight:800;margin-top:15px}.poke{font-size:clamp(35px,8vw,55px);font-weight:1000;margin:6px 0}
+.pron{font-size:21px;font-weight:800;color:#315d72}.note{font-size:15px;color:#3e6070;margin-top:13px;max-width:390px;line-height:1.5}
+.emoji{font-size:62px;margin-bottom:4px}.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{border:0;border-radius:16px;padding:13px 20px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;background:white;color:var(--ink);box-shadow:0 5px 0 #dce2ed;touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #dce2ed}button.primary{background:#263653;color:white;box-shadow:0 5px 0 #17233a}
+button:focus-visible,.card:focus-visible{outline:4px solid #66aef2;outline-offset:4px}
+.small{font-size:13px;color:var(--muted);margin:16px 0 8px}
+.alphabet{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin:12px auto 0;max-width:650px}
+.alphabet button{padding:8px 0;border-radius:10px;font-size:14px;box-shadow:none;background:#ffffffb8}.alphabet button.active{background:#263653;color:white}
+@media(max-width:520px){body{padding:18px 14px}.card{height:340px}.alphabet{grid-template-columns:repeat(7,1fr)}}
+@media(prefers-reduced-motion:reduce){.inner,#progress{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>🔤 Pokémon ABC 卡</h1><p class="sub">點卡片翻面，認識 A 到 Z 的字母與寶可夢！</p>
+<div class="progress-wrap"><div id="progress"></div></div>
+<div class="card" id="card" role="button" tabindex="0" aria-label="翻轉字母卡">
+<div class="inner"><section class="face front"><div class="letter" id="bigLetter">A a</div><div class="hint">這是英文字母</div><div class="small">點一下，看看是哪一隻寶可夢！</div></section>
+<section class="face back"><div class="emoji" id="emoji">🧬</div><div class="poke" id="pokemon">Abra</div><div class="pron" id="pron">uh-BRAH</div><div class="note" id="note"></div></section></div></div>
+<div class="controls"><button id="prev" aria-label="上一張">← 上一張</button><button class="primary" id="flip">翻面看看</button><button id="next">下一張 →</button><button id="shuffle">🔀 隨機</button></div>
+<p class="small" id="count">第 1 / 26 張</p><div class="alphabet" id="alphabet" aria-label="選擇字母"></div>
+<p class="small">小提醒：寶可夢名字是記憶提示，不代表每個名字都和英文字母的自然發音完全相同；X 特別選用含有 /ks/ 音的 Axew。</p>
+</main>
+<script>
+const cards=[
+['A','Abra','uh-BRAH','A 的短母音 /æ/，像 apple 開頭；Abra 的開頭音接近短促的「啊」。','🧬'],
+['B','Bulbasaur','BUL-buh-sor','B 發 /b/，嘴唇先閉起來再放開。','🌱'],
+['C','Charmander','char-MAN-der','C 在這裡發 /tʃ/，像英文 chair 的開頭。','🔥'],
+['D','Diglett','DIG-let','D 發 /d/，舌尖輕碰上排牙齒後方。','⛏️'],
+['E','Eevee','EE-vee','E 的長母音 /iː/，像 see 裡的母音。','🦊'],
+['F','Fuecoco','foo-eh-KOH-koh','F 發 /f/，上排牙齒輕碰下嘴唇。','🐊'],
+['G','Gengar','GEN-gar','G 發 /g/，像 go 的開頭，是喉嚨後方的音。','👻'],
+['H','Hitmonlee','HIT-mon-lee','H 發 /h/，像輕輕呵氣。','🥋'],
+['I','Ivysaur','EYE-vee-sor','I 的字母名稱是 /aɪ/，像 eye。','🌿'],
+['J','Jigglypuff','JIG-lee-puff','J 發 /dʒ/，像 jump 的開頭。','🎈'],
+['K','Kabuto','kuh-BOO-toh','K 發 /k/，像 kite 的開頭。','🐚'],
+['L','Lucario','loo-KAR-ee-oh','L 發 /l/，舌尖碰上排牙齒後方。','🐺'],
+['M','Meowth','MEE-owth','M 發 /m/，雙唇閉合，讓聲音從鼻腔出來。','🐱'],
+['N','Ninetales','NINE-taylz','N 發 /n/，舌尖碰上排牙齒後方，聲音走鼻腔。','🦊'],
+['O','Oddish','OD-ish','O 的短母音 /ɑ/ 或 /ɒ/，像 hot 裡的母音（依口音而異）。','🌱'],
+['P','Pikachu','PEE-kuh-choo','P 發 /p/，雙唇閉合後送出一小口氣。','⚡'],
+['Q','Quagsire','KWAG-sire','Q 常和 u 一起發 /kw/，像 queen 的開頭。','💧'],
+['R','Rattata','ruh-TAT-uh','R 發 /r/，舌頭不要碰到上顎。','🐭'],
+['S','Squirtle','SKWUR-tul','S 發 /s/，像 snake 的開頭；先練清楚嘶聲。','🐢'],
+['T','Togepi','TOH-guh-pee','T 發 /t/，像 top 的開頭。','🥚'],
+['U','Umbreon','UM-bree-on','U 的短母音 /ʌ/，像 up 的開頭。','🌙'],
+['V','Vulpix','VUL-pिक्स','V 發 /v/，上排牙齒輕碰下嘴唇，聲帶振動。','🦊'],
+['W','Wartortle','WAR-tor-tul','W 發 /w/，雙唇微微收圓。','🐢'],
+['X','Axew','AKS-yoo','X 常見的 /ks/ 音可以在 Axew 中聽到；這張用名字裡的音來記 X。','🦖'],
+['Y','Yamper','YAM-per','Y 發 /j/，像 yes 的開頭。','🐶'],
+['Z','Zubat','ZOO-bat','Z 發 /z/，像 s 的有聲版本，聲帶會振動。','🦇']
+];
+let index=0,flipped=false;
+const $=id=>document.getElementById(id);
+function render(){
+const [letter,name,pron,note,emoji]=cards[index];
+$('bigLetter').textContent=letter+' '+letter.toLowerCase();$('pokemon').textContent=name;$('pron').textContent=pron;$('note').textContent=note;$('emoji').textContent=emoji;
+$('count').textContent='第 '+(index+1)+' / 26 張';$('progress').style.width=((index+1)/26*100)+'%';$('card').classList.toggle('flipped',flipped);
+[...$('alphabet').children].forEach((b,i)=>b.classList.toggle('active',i===index));
+}
+function flip(){flipped=!flipped;render()}
+function go(n){index=(n+26)%26;flipped=false;render()}
+$('card').addEventListener('click',flip);
+$('card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+$('flip').addEventListener('click',flip);$('prev').addEventListener('click',()=>go(index-1));$('next').addEventListener('click',()=>go(index+1));
+$('shuffle').addEventListener('click',()=>{let n;do{n=Math.floor(Math.random()*26)}while(n===index);go(n)});
+$('alphabet').innerHTML=cards.map((c,i)=>'<button type="button" aria-label="字母 '+c[0]+'" data-index="'+i+'">'+c[0]+'</button>').join('');
+$('alphabet').addEventListener('click',e=>{const b=e.target.closest('button[data-index]');if(b)go(Number(b.dataset.index))});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)});
+render();
+</script>
+</body></html>

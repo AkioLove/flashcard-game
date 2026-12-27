@@ -4,44 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff4d7">
-<title>Pokémon ABC Flash Cards</title>
+<title>Pokémon ABC 熟練度練習</title>
 <style>
-:root{--ink:#20243a;--muted:#69708a}
+:root{--ink:#20243a;--muted:#69708a;--green:#23865b;--orange:#e58a28}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Arial Rounded MT Bold",sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 15%,#fff4c7 0 8%,transparent 8.5%),radial-gradient(circle at 88% 20%,#d9f2ff 0 10%,transparent 10.5%),linear-gradient(135deg,#fff9e9,#eef7ff);display:flex;justify-content:center;padding:24px}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Arial Rounded MT Bold",sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 15%,#fff4c7 0 8%,transparent 8.5%),radial-gradient(circle at 88% 20%,#d9f2ff 0 10%,transparent 10.5%),linear-gradient(135deg,#fff9e9,#eef7ff);display:flex;justify-content:center;padding:22px 14px}
 main{width:min(760px,100%);text-align:center}
-h1{font-size:clamp(27px,5vw,42px);margin:5px 0 6px}.sub{color:var(--muted);margin:0 0 20px}
-.progress-wrap{height:9px;background:#e4e8f1;border-radius:20px;overflow:hidden;margin:0 auto 18px;max-width:520px}
-#progress{height:100%;width:3.85%;background:linear-gradient(90deg,#ffbf45,#ff8da5);transition:width .25s}
-.card{width:min(520px,100%);height:370px;margin:0 auto 18px;perspective:1000px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.25,1)}
+h1{font-size:clamp(27px,5vw,40px);margin:5px 0 5px}.sub{color:var(--muted);margin:0 0 17px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 12px}
+.stat{background:#ffffffc9;border:1px solid #fff;border-radius:14px;padding:9px 15px;font-weight:800;font-size:14px}
+.progress-wrap{height:10px;background:#e4e8f1;border-radius:20px;overflow:hidden;margin:0 auto 14px;max-width:520px}
+#progress{height:100%;width:0;background:linear-gradient(90deg,#ffbf45,#48b889);transition:width .25s}
+.batch{font-weight:900;margin:8px 0 12px}
+.card{width:min(520px,100%);height:330px;margin:0 auto 14px;perspective:1000px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.75,.25,1)}
 .card.flipped .inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border:4px solid white;border-radius:30px;box-shadow:0 15px 35px #31456a20;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px}
+.face{position:absolute;inset:0;border:4px solid white;border-radius:28px;box-shadow:0 15px 35px #31456a20;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 .front{background:linear-gradient(145deg,#ffe58a,#ffc9a8)}.back{background:linear-gradient(145deg,#c9efff,#d9f7e7);transform:rotateY(180deg)}
-.letter{font-size:clamp(110px,25vw,170px);font-weight:1000;line-height:.95;color:white;text-shadow:4px 5px 0 #d78b54,7px 9px 0 #20243a18}
-.hint{font-size:19px;font-weight:800;margin-top:15px}.poke{font-size:clamp(35px,8vw,55px);font-weight:1000;margin:6px 0}
-.pron{font-size:21px;font-weight:800;color:#315d72}.note{font-size:15px;color:#3e6070;margin-top:13px;max-width:390px;line-height:1.5}
-.emoji{font-size:62px;margin-bottom:4px}.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-button{border:0;border-radius:16px;padding:13px 20px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;background:white;color:var(--ink);box-shadow:0 5px 0 #dce2ed;touch-action:manipulation}
-button:active{transform:translateY(2px);box-shadow:0 2px 0 #dce2ed}button.primary{background:#263653;color:white;box-shadow:0 5px 0 #17233a}
+.letter{font-size:clamp(100px,24vw,155px);font-weight:1000;line-height:.95;color:white;text-shadow:4px 5px 0 #d78b54,7px 9px 0 #20243a18}
+.hint{font-size:18px;font-weight:800;margin-top:12px}.small{font-size:13px;color:var(--muted);margin:12px 0}
+.emoji{font-size:55px;margin-bottom:0}.poke{font-size:clamp(34px,8vw,52px);font-weight:1000;margin:5px 0}
+.pron{font-size:21px;font-weight:900;color:#315d72}.note{font-size:14px;color:#3e6070;margin-top:10px;max-width:390px;line-height:1.45}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{border:0;border-radius:15px;padding:12px 17px;font:inherit;font-weight:850;font-size:15px;cursor:pointer;background:white;color:var(--ink);box-shadow:0 4px 0 #dce2ed;touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #dce2ed}
 button:focus-visible,.card:focus-visible{outline:4px solid #66aef2;outline-offset:4px}
-.small{font-size:13px;color:var(--muted);margin:16px 0 8px}
-.alphabet{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin:12px auto 0;max-width:650px}
-.alphabet button{padding:8px 0;border-radius:10px;font-size:14px;box-shadow:none;background:#ffffffb8}.alphabet button.active{background:#263653;color:white}
-@media(max-width:520px){body{padding:18px 14px}.card{height:340px}.alphabet{grid-template-columns:repeat(7,1fr)}}
+button.primary{background:#263653;color:white;box-shadow:0 4px 0 #17233a}
+button.good{background:#d9f5e7;color:#176342;box-shadow:0 4px 0 #a8ddc2}
+button.retry{background:#fff0d9;color:#89500d;box-shadow:0 4px 0 #f0d2a6}
+button:disabled{opacity:.45;cursor:not-allowed}
+#batchCards{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px auto;max-width:560px}
+.chip{min-width:48px;padding:8px 10px;border-radius:12px;background:#ffffffb8;font-size:13px;box-shadow:none}
+.chip.done{background:#d9f5e7;color:#176342}.chip.current{outline:3px solid #f1b84c}
+#donePanel{display:none;background:#ffffffd9;border:2px solid white;border-radius:22px;padding:24px;margin:12px auto;max-width:520px;box-shadow:0 12px 30px #31456a18}
+#donePanel h2{margin:0 0 8px}.hidden{display:none!important}
+.footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+@media(max-width:520px){.card{height:310px}.stat{padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){.inner,#progress{transition:none}}
 </style>
 </head>
 <body>
 <main>
-<h1>🔤 Pokémon ABC 卡</h1><p class="sub">點卡片翻面，認識 A 到 Z 的字母與寶可夢！</p>
+<h1>🔤 Pokémon ABC 熟練度練習</h1>
+<p class="sub">每輪 5 個單字，反覆練習；熟悉這一輪後才會前進。</p>
+<div class="stats">
+ <div class="stat" id="roundStat">第 1 輪 / 6 輪</div>
+ <div class="stat" id="masteryStat">本輪熟悉 0 / 5</div>
+ <div class="stat" id="totalStat">總進度 0 / 26</div>
+</div>
 <div class="progress-wrap"><div id="progress"></div></div>
-<div class="card" id="card" role="button" tabindex="0" aria-label="翻轉字母卡">
-<div class="inner"><section class="face front"><div class="letter" id="bigLetter">A a</div><div class="hint">這是英文字母</div><div class="small">點一下，看看是哪一隻寶可夢！</div></section>
-<section class="face back"><div class="emoji" id="emoji">🧬</div><div class="poke" id="pokemon">Abra</div><div class="pron" id="pron">uh-BRAH</div><div class="note" id="note"></div></section></div></div>
-<div class="controls"><button id="prev" aria-label="上一張">← 上一張</button><button class="primary" id="flip">翻面看看</button><button id="next">下一張 →</button><button id="shuffle">🔀 隨機</button></div>
-<p class="small" id="count">第 1 / 26 張</p><div class="alphabet" id="alphabet" aria-label="選擇字母"></div>
-<p class="small">小提醒：寶可夢名字是記憶提示，不代表每個名字都和英文字母的自然發音完全相同；X 特別選用含有 /ks/ 音的 Axew。</p>
+<div class="batch" id="batchLabel">本輪：A – E</div>
+<div id="practiceArea">
+ <div class="card" id="card" role="button" tabindex="0" aria-label="翻轉字母卡">
+  <div class="inner">
+   <section class="face front"><div class="letter" id="bigLetter">A a</div><div class="hint">先試著說出這個字母與發音</div><div class="small">想好後，點卡片翻面確認</div></section>
+   <section class="face back"><div class="emoji" id="emoji">🧬</div><div class="poke" id="pokemon">Abra</div><div class="pron" id="pron">uh-BRAH</div><div class="note" id="note"></div></section>
+  </div>
+ </div>
+ <div class="controls">
+  <button id="flip" class="primary">翻面看看</button>
+  <button id="know" class="good" disabled>✓ 我會了</button>
+  <button id="again" class="retry" disabled>↻ 還不熟</button>
+ </div>
+ <div id="batchCards" aria-label="本輪單字熟練狀態"></div>
+ <p class="small" id="feedback">每個單字連續 2 次選「我會了」就算熟悉；選「還不熟」會重新累積。</p>
+</div>
+<div id="donePanel">
+ <h2 id="doneTitle">🎉 本輪完成！</h2>
+ <p id="doneText">這一輪的 5 個單字都熟悉了。</p>
+ <button id="nextRound" class="primary">開始下一輪 →</button>
+</div>
+<div class="footer">
+ <button id="reset">重新開始全部 26 個字母</button>
+</div>
+<p class="small">進度會自動保存在這台裝置的瀏覽器。每個字母需要連續 2 次自評「我會了」才會完成；「還不熟」會把該字母的連續熟悉次數歸零。</p>
+<p class="small">發音提示是近似讀音；寶可夢名稱主要作為字母記憶提示。</p>
 </main>
 <script>
 const cards=[
@@ -72,23 +109,60 @@ const cards=[
 ['Y','Yamper','YAM-per','Y 發 /j/，像 yes 的開頭。','🐶'],
 ['Z','Zubat','ZOO-bat','Z 發 /z/，像 s 的有聲版本，聲帶會振動。','🦇']
 ];
-let index=0,flipped=false;
-const $=id=>document.getElementById(id);
+const KEY='pokemonABCPractice_v1',BATCH_SIZE=5,REQUIRED_STREAK=2;
+const fresh=()=>({mastery:cards.map(()=>({streak:0,known:false,tries:0,misses:0})),round:0});
+let state=load(),current=0,flipped=false;
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.mastery)&&s.mastery.length===26)return s}catch(e){}return fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){$('feedback').textContent='瀏覽器未允許儲存，關閉頁面後進度可能無法保留。'}}
+function bounds(){const start=state.round*BATCH_SIZE;return {start,end:Math.min(start+BATCH_SIZE,cards.length)}}
+function roundIndices(){const {start,end}=bounds();return Array.from({length:end-start},(_,i)=>start+i)}
+function activeIndices(){return roundIndices().filter(i=>!state.mastery[i].known)}
+function completedCount(){return state.mastery.filter(x=>x.known).length}
+function roundComplete(){return activeIndices().length===0}
+function selectNext(){const active=activeIndices();if(!active.length)return;current=active.includes(current)?current:active[0];flipped=false}
 function render(){
-const [letter,name,pron,note,emoji]=cards[index];
-$('bigLetter').textContent=letter+' '+letter.toLowerCase();$('pokemon').textContent=name;$('pron').textContent=pron;$('note').textContent=note;$('emoji').textContent=emoji;
-$('count').textContent='第 '+(index+1)+' / 26 張';$('progress').style.width=((index+1)/26*100)+'%';$('card').classList.toggle('flipped',flipped);
-[...$('alphabet').children].forEach((b,i)=>b.classList.toggle('active',i===index));
+ const {start,end}=bounds(),indices=roundIndices(),active=activeIndices();
+ $('roundStat').textContent='第 '+(state.round+1)+' / '+Math.ceil(cards.length/BATCH_SIZE)+' 輪';
+ $('masteryStat').textContent='本輪熟悉 '+(indices.length-active.length)+' / '+indices.length;
+ $('totalStat').textContent='總進度 '+completedCount()+' / 26';
+ $('progress').style.width=(completedCount()/26*100)+'%';
+ $('batchLabel').textContent='本輪：'+cards[start][0]+' – '+cards[end-1][0];
+ $('practiceArea').classList.toggle('hidden',roundComplete());
+ $('donePanel').style.display=roundComplete()?'block':'none';
+ if(roundComplete()){
+  const all=completedCount()===26;
+  $('doneTitle').textContent=all?'🏆 全部 26 個字母完成！':'🎉 本輪完成！';
+  $('doneText').textContent=all?'太棒了！A 到 Z 都達到熟悉標準。可以重新開始挑戰。':'這一輪的單字都熟悉了，準備好就進入下一輪。';
+  $('nextRound').textContent=all?'再練一次全部字母':'開始下一輪 →';
+  $('nextRound').dataset.action=all?'restart':'next';
+  return;
+ }
+ const [letter,name,pron,note,emoji]=cards[current],m=state.mastery[current];
+ $('bigLetter').textContent=letter+' '+letter.toLowerCase();$('pokemon').textContent=name;$('pron').textContent=pron;$('note').textContent=note;$('emoji').textContent=emoji;
+ $('card').classList.toggle('flipped',flipped);
+ $('know').disabled=!flipped;$('again').disabled=!flipped;
+ $('know').textContent='✓ 我會了 ('+m.streak+'/'+REQUIRED_STREAK+')';
+ $('batchCards').innerHTML=indices.map(i=>{const x=state.mastery[i];return '<button class="chip '+(x.known?'done':'')+' '+(i===current?'current':'')+'" data-i="'+i+'" type="button">'+cards[i][0]+' '+(x.known?'✓':x.streak+'/'+REQUIRED_STREAK)+'</button>'}).join('');
 }
-function flip(){flipped=!flipped;render()}
-function go(n){index=(n+26)%26;flipped=false;render()}
-$('card').addEventListener('click',flip);
-$('card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
-$('flip').addEventListener('click',flip);$('prev').addEventListener('click',()=>go(index-1));$('next').addEventListener('click',()=>go(index+1));
-$('shuffle').addEventListener('click',()=>{let n;do{n=Math.floor(Math.random()*26)}while(n===index);go(n)});
-$('alphabet').innerHTML=cards.map((c,i)=>'<button type="button" aria-label="字母 '+c[0]+'" data-index="'+i+'">'+c[0]+'</button>').join('');
-$('alphabet').addEventListener('click',e=>{const b=e.target.closest('button[data-index]');if(b)go(Number(b.dataset.index))});
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)});
-render();
+function flip(){if(roundComplete())return;flipped=!flipped;render()}
+function grade(known){
+ if(!flipped||roundComplete())return;
+ const m=state.mastery[current];m.tries++;
+ if(known){m.streak++;if(m.streak>=REQUIRED_STREAK){m.known=true;$('feedback').textContent=cards[current][0]+' 已熟悉！';}}
+ else{m.misses++;m.streak=0;$('feedback').textContent='沒關係，再聽一次、再試一次！連續熟悉次數已重新累積。';}
+ save();
+ const active=activeIndices();
+ if(active.length){const pos=active.indexOf(current);current=active[(pos+1+active.length)%active.length];flipped=false;}
+ render();
+ if(roundComplete())$('feedback').textContent='太好了！本輪全部完成。';
+}
+$('card').addEventListener('click',flip);$('card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+$('flip').addEventListener('click',flip);$('know').addEventListener('click',()=>grade(true));$('again').addEventListener('click',()=>grade(false));
+$('batchCards').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=Number(b.dataset.i);if(!state.mastery[i].known){current=i;flipped=false;render()}});
+$('nextRound').addEventListener('click',()=>{if($('nextRound').dataset.action==='restart'){state=fresh()}else{state.round++}selectNext();save();$('feedback').textContent='每個單字連續 2 次選「我會了」就算熟悉。';render()});
+$('reset').addEventListener('click',()=>{if(confirm('確定清除全部熟練度，從 A 重新開始嗎？')){state=fresh();current=0;flipped=false;save();$('feedback').textContent='已重新開始，從 A 開始練習！';render()}});
+if(state.round>=Math.ceil(cards.length/BATCH_SIZE))state=fresh();
+selectNext();render();
 </script>
-</body></html>
+</body>
+</html>

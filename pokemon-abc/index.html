@@ -23,7 +23,7 @@ h1{font-size:clamp(27px,5vw,40px);margin:5px 0 5px}.sub{color:var(--muted);margi
 .front{background:linear-gradient(145deg,#ffe58a,#ffc9a8)}.back{background:linear-gradient(145deg,#c9efff,#d9f7e7);transform:rotateY(180deg)}
 .letter{font-size:clamp(100px,24vw,155px);font-weight:1000;line-height:.95;color:white;text-shadow:4px 5px 0 #d78b54,7px 9px 0 #20243a18}
 .hint{font-size:18px;font-weight:800;margin-top:12px}.small{font-size:13px;color:var(--muted);margin:12px 0}
-.emoji{font-size:55px;margin-bottom:0}.poke{font-size:clamp(34px,8vw,52px);font-weight:1000;margin:5px 0}
+.pokemon-art{width:132px;height:132px;object-fit:contain;margin:0 auto 2px;filter:drop-shadow(0 5px 5px #26365322)}.poke{font-size:clamp(34px,8vw,52px);font-weight:1000;margin:5px 0}
 .pron{font-size:21px;font-weight:900;color:#315d72}.note{font-size:14px;color:#3e6070;margin-top:10px;max-width:390px;line-height:1.45}
 .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 button{border:0;border-radius:15px;padding:12px 17px;font:inherit;font-weight:850;font-size:15px;cursor:pointer;background:white;color:var(--ink);box-shadow:0 4px 0 #dce2ed;touch-action:manipulation}
@@ -58,7 +58,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
  <div class="card" id="card" role="button" tabindex="0" aria-label="翻轉字母卡">
   <div class="inner">
    <section class="face front"><div class="letter" id="bigLetter">A a</div><div class="hint">先試著說出這個字母與發音</div><div class="small">想好後，點卡片翻面確認</div></section>
-   <section class="face back"><div class="emoji" id="emoji">🧬</div><div class="poke" id="pokemon">Abra</div><div class="pron" id="pron">uh-BRAH</div><div class="note" id="note"></div></section>
+   <section class="face back"><img class="pokemon-art" id="pokemonImg" src="" alt=""><div class="poke" id="pokemon">Abra</div><div class="pron" id="pron">uh-BRAH</div><div class="note" id="note"></div></section>
   </div>
  </div>
  <div class="controls">
@@ -78,37 +78,37 @@ button:disabled{opacity:.45;cursor:not-allowed}
  <button id="reset">重新開始全部 26 個字母</button>
 </div>
 <p class="small">進度會自動保存在這台裝置的瀏覽器。每個字母需要連續 2 次自評「我會了」才會完成；「還不熟」會把該字母的連續熟悉次數歸零。</p>
-<p class="small">發音提示是近似讀音；寶可夢名稱主要作為字母記憶提示。</p>
+<p class="small">每張卡以英文自然發音搭配台灣中文版寶可夢名稱；注音是近似提示，遇到中文沒有的音會特別說明。圖片使用寶可夢官方美術圖素材。</p>
 </main>
 <script>
 const $ = id => document.getElementById(id);
 const cards=[
-['A','Abra','uh-BRAH','A 的短母音 /æ/，像 apple 開頭；Abra 的開頭音接近短促的「啊」。','🧬'],
-['B','Bulbasaur','BUL-buh-sor','B 發 /b/，嘴唇先閉起來再放開。','🌱'],
-['C','Charmander','char-MAN-der','C 在這裡發 /tʃ/，像英文 chair 的開頭。','🔥'],
-['D','Diglett','DIG-let','D 發 /d/，舌尖輕碰上排牙齒後方。','⛏️'],
-['E','Eevee','EE-vee','E 的長母音 /iː/，像 see 裡的母音。','🦊'],
-['F','Fuecoco','foo-eh-KOH-koh','F 發 /f/，上排牙齒輕碰下嘴唇。','🐊'],
-['G','Gengar','GEN-gar','G 發 /g/，像 go 的開頭，是喉嚨後方的音。','👻'],
-['H','Hitmonlee','HIT-mon-lee','H 發 /h/，像輕輕呵氣。','🥋'],
-['I','Ivysaur','EYE-vee-sor','I 的字母名稱是 /aɪ/，像 eye。','🌿'],
-['J','Jigglypuff','JIG-lee-puff','J 發 /dʒ/，像 jump 的開頭。','🎈'],
-['K','Kabuto','kuh-BOO-toh','K 發 /k/，像 kite 的開頭。','🐚'],
-['L','Lucario','loo-KAR-ee-oh','L 發 /l/，舌尖碰上排牙齒後方。','🐺'],
-['M','Meowth','MEE-owth','M 發 /m/，雙唇閉合，讓聲音從鼻腔出來。','🐱'],
-['N','Ninetales','NINE-taylz','N 發 /n/，舌尖碰上排牙齒後方，聲音走鼻腔。','🦊'],
-['O','Oddish','OD-ish','O 的短母音 /ɑ/ 或 /ɒ/，像 hot 裡的母音（依口音而異）。','🌱'],
-['P','Pikachu','PEE-kuh-choo','P 發 /p/，雙唇閉合後送出一小口氣。','⚡'],
-['Q','Quagsire','KWAG-sire','Q 常和 u 一起發 /kw/，像 queen 的開頭。','💧'],
-['R','Rattata','ruh-TAT-uh','R 發 /r/，舌頭不要碰到上顎。','🐭'],
-['S','Squirtle','SKWUR-tul','S 發 /s/，像 snake 的開頭；先練清楚嘶聲。','🐢'],
-['T','Togepi','TOH-guh-pee','T 發 /t/，像 top 的開頭。','🥚'],
-['U','Umbreon','UM-bree-on','U 的短母音 /ʌ/，像 up 的開頭。','🌙'],
-['V','Vulpix','VUL-piks','V 發 /v/，上排牙齒輕碰下嘴唇，聲帶振動。','🦊'],
-['W','Wartortle','WAR-tor-tul','W 發 /w/，雙唇微微收圓。','🐢'],
-['X','Axew','AKS-yoo','X 常見的 /ks/ 音可以在 Axew 中聽到；這張用名字裡的音來記 X。','🦖'],
-['Y','Yamper','YAM-per','Y 發 /j/，像 yes 的開頭。','🐶'],
-['Z','Zubat','ZOO-bat','Z 發 /z/，像 s 的有聲版本，聲帶會振動。','🦇']
+['A','阿柏蛇','/æ/（短母音）','ㄚ','A 的短母音 /æ/，中文沒有完全相同的音；先用「阿」的 ㄚ 音作近似提示。',23],
+['B','波波','/b/','ㄅ','B 發 /b/，雙唇先閉合，再放開；像注音 ㄅ。',16],
+['C','三蜜蜂','/s/（soft C）','ㄙ','C 在 city 這類字前常發 /s/；三蜜蜂的「三」以 ㄙ 提醒這個音。',415],
+['D','大針蜂','/d/','ㄉ','D 發 /d/，舌尖抵住上齒齦後放開，接近注音 ㄉ。',15],
+['E','惡食大王','/ɛ/（短母音）','ㄜ','E 的短母音 /ɛ/；中文沒有完全相同的音，用「惡」的 ㄜ 作近似提示。',799],
+['F','飛天螳螂','/f/','ㄈ','F 發 /f/，上排牙齒輕碰下嘴唇，送出氣流；接近注音 ㄈ。',123],
+['G','耿鬼','/g/（hard G）','ㄍ','G 在 go 這類字前發 /g/，接近不送氣的注音 ㄍ。',94],
+['H','好勝蟹','/h/','ㄏ','H 發 /h/，像輕輕呵氣，接近注音 ㄏ。',739],
+['I','伊布','/ɪ/（短母音）','ㄧ','I 的短母音 /ɪ/ 比中文 ㄧ 短、放鬆；用「伊」的 ㄧ 作近似提示。',133],
+['J','吉利蛋','/dʒ/','ㄐ','J 發 /dʒ/，像先發出接近 ㄐ 的音，再帶一點摩擦。',113],
+['K','卡蒂狗','/k/','ㄎ','K 發送氣的 /k/，接近注音 ㄎ。',58],
+['L','雷丘','/l/','ㄌ','L 發 /l/，舌尖碰上齒齦，接近注音 ㄌ。',26],
+['M','瑪力露','/m/','ㄇ','M 發 /m/，雙唇閉合、聲音從鼻腔出來，接近注音 ㄇ。',183],
+['N','尼多蘭','/n/','ㄋ','N 發 /n/，舌尖碰上齒齦，聲音從鼻腔出來，接近注音 ㄋ。',29],
+['O','波克比','/ɒ/（短母音）','ㄛ','O 的短母音依口音可能是 /ɑ/ 或 /ɒ/；這裡用「波」的 ㄛ 作近似提示。',175],
+['P','皮卡丘','/p/','ㄆ','P 發送氣的 /p/，雙唇閉合後送出一小口氣，接近注音 ㄆ。',25],
+['Q','卡咪龜','/kw/','ㄎㄨ','Q 通常和 U 組合發 /kw/；中文沒有完全相同的聲母組合，用 ㄎ 加 ㄨ 滑音拆開練習。',8],
+['R','熔岩蟲','/r/','ㄖ','英文 R 是捲舌近音，舌頭不碰上顎；用注音 ㄖ 提醒舌頭位置，但兩者並不完全相同。',218],
+['S','沙奈朵','/s/','ㄕ（近似）','英文 /s/ 是清楚的嘶聲；「沙」的 ㄕ 比 /s/ 更捲舌，只作近似提醒，發音時舌尖不要捲起。',282],
+['T','藤藤蛇','/t/','ㄊ','T 發送氣的 /t/，接近注音 ㄊ。',496],
+['U','烏波','/ʌ/（短母音）','ㄚ／ㄜ（近似）','U 的短母音 /ʌ/ 在中文沒有完全對應音；嘴巴放鬆，取 ㄚ、ㄜ 之間的感覺。',194],
+['V','風速狗','/v/','ㄈ（濁音版）','V 和 F 的嘴型相同，但 /v/ 要讓聲帶振動；可先做 ㄈ 的嘴型，再加上喉嚨震動。',59],
+['W','腕力','/w/','ㄨ','W 發 /w/，雙唇收圓後快速滑向下一個母音，接近注音 ㄨ。',66],
+['X','克雷色利亞','/ks/','ㄎ＋ㄙ','X 常在字尾發 /ks/，不是單一音；用名字中的「克」ㄎ和「色」ㄙ，提醒把兩個音快速連起來。',488],
+['Y','葉伊布','/j/','ㄧ（滑音）','Y 在 yes 開頭發 /j/，像很短、快速滑出的 ㄧ，不要把它唸成完整的長母音。',470],
+['Z','自爆磁怪','/z/','ㄗ（近似）','Z 發有聲的 /z/；中文 ㄗ 沒有聲帶振動，練習時維持 ㄗ 的位置並讓喉嚨震動。',462]
 ];
 const KEY='pokemonABCPractice_v1',BATCH_SIZE=5,REQUIRED_STREAK=2;
 function shuffledOrder(){const a=cards.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a}
@@ -139,8 +139,8 @@ function render(){
   $('nextRound').dataset.action=all?'restart':'next';
   return;
  }
- const [letter,name,pron,note,emoji]=cards[current],m=state.mastery[current];
- $('bigLetter').textContent=letter+' '+letter.toLowerCase();$('pokemon').textContent=name;$('pron').textContent=pron;$('note').textContent=note;$('emoji').textContent=emoji;
+ const [letter,name,pron,zhuyin,note,pokemonId]=cards[current],m=state.mastery[current];
+ $('bigLetter').textContent=letter+' '+letter.toLowerCase();$('pokemon').textContent=name;$('pron').textContent=pron+'　注音近似：'+zhuyin;$('note').textContent=note;$('pokemonImg').src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+pokemonId+'.png';$('pokemonImg').alt=name;
  $('card').classList.toggle('flipped',flipped);
  $('know').disabled=!flipped;$('again').disabled=!flipped;
  $('know').textContent='✓ 我會了 ('+m.streak+'/'+REQUIRED_STREAK+')';
